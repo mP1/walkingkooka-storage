@@ -94,12 +94,15 @@ public final class StorageValueInfoList extends AbstractList<StorageValueInfo>
     @Override
     public StorageValueInfoList subList(final int from,
                                         final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceStorageValueInfos(
-                this.infos.subList(
-                    from,
-                    to
+        return (StorageValueInfoList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceStorageValueInfos(
+                    this.infos.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }

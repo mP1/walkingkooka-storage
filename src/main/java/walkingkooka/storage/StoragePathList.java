@@ -89,12 +89,15 @@ public final class StoragePathList extends AbstractList<StoragePath>
     @Override
     public StoragePathList subList(final int from,
                                    final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceStoragePaths(
-                this.paths.subList(
-                    from,
-                    to
+        return (StoragePathList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceStoragePaths(
+                    this.paths.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
