@@ -85,12 +85,15 @@ public final class StorageMountPointList extends AbstractList<StorageMountPoint<
     @Override
     public StorageMountPointList subList(final int from,
                                          final int to) {
-        return 0 == from && this.size() == to ?
-            this :
-            this.replaceStorageMountPoints(
-                this.storageMountPoints.subList(
-                    from,
-                    to
+        return (StorageMountPointList)
+            this.subListMaybeSame(
+                from,
+                to,
+                () -> this.replaceStorageMountPoints(
+                    this.storageMountPoints.subList(
+                        from,
+                        to
+                    )
                 )
             );
     }
