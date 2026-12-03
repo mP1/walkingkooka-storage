@@ -29,7 +29,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.List;
@@ -42,7 +42,7 @@ public class StorageValueInfoListTest implements ListTesting2<StorageValueInfoLi
     HasTextTesting,
     HasMultiLineTextTesting,
     ImmutableListTesting<StorageValueInfoList, StorageValueInfo>,
-    JsonNodeMarshallerTesting<StorageValueInfoList>,
+    JsonNodeMarshallerTesting2<StorageValueInfoList>,
     PublicClassTesting<StorageValueInfoList>,
     TreePrintableTesting {
 
