@@ -28,6 +28,7 @@ import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -43,7 +44,7 @@ final public class StoragePathTest implements PathTesting<StoragePath, StorageNa
 HasCurrentWorkingDirectoryTesting,
     HasHomeDirectoryTesting,
     ParseStringTesting<StoragePath>,
-    JsonNodeMarshallerUnmarshallerTesting<StoragePath>,
+    JsonNodeMarshallerUnmarshallerTesting<StoragePath, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
 
     @Override
@@ -1025,6 +1026,11 @@ HasCurrentWorkingDirectoryTesting,
     @Override
     public StoragePath createJsonNodeMarshallingValue() {
         return StoragePath.parse("/path1/path2/file3");
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // isValue..........................................................................................................

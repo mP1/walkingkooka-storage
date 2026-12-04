@@ -29,6 +29,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.LineEnding;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -42,7 +43,7 @@ public class StorageValueInfoListTest implements ListTesting2<StorageValueInfoLi
     HasTextTesting,
     HasMultiLineTextTesting,
     ImmutableListTesting<StorageValueInfoList, StorageValueInfo>,
-    JsonNodeMarshallerUnmarshallerTesting<StorageValueInfoList>,
+    JsonNodeMarshallerUnmarshallerTesting<StorageValueInfoList, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<StorageValueInfoList>,
     TreePrintableTesting {
 
@@ -329,6 +330,11 @@ public class StorageValueInfoListTest implements ListTesting2<StorageValueInfoLi
     @Override
     public StorageValueInfoList createJsonNodeMarshallingValue() {
         return this.createList();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // TreePrintable....................................................................................................
