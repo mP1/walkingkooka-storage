@@ -29,6 +29,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
@@ -44,7 +45,7 @@ public final class StorageValueInfoTest implements ComparableTesting2<StorageVal
     HasLastModifiedTesting,
     HasTextTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerUnmarshallerTesting<StorageValueInfo>,
+    JsonNodeMarshallerUnmarshallerTesting<StorageValueInfo, JsonNodeMarshallUnmarshallContext>,
     IteratorTesting {
 
     private final static StoragePath PATH = StoragePath.parse("/path123");
@@ -302,6 +303,11 @@ public final class StorageValueInfoTest implements ComparableTesting2<StorageVal
     @Override
     public StorageValueInfo createJsonNodeMarshallingValue() {
         return this.createObject();
+    }
+
+    @Override
+    public JsonNodeMarshallUnmarshallContext createContext() {
+        return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
 
     // TreePrintable....................................................................................................
