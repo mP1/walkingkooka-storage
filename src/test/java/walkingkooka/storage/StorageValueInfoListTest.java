@@ -333,6 +333,11 @@ public class StorageValueInfoListTest implements ListTesting2<StorageValueInfoLi
     }
 
     @Override
+    public Class<StorageValueInfoList> jsonNodeMarshallingValueType() {
+        return this.type();
+    }
+
+    @Override
     public JsonNodeMarshallUnmarshallContext createContext() {
         return JSON_NODE_MARSHALL_UNMARSHALL_CONTEXT;
     }
