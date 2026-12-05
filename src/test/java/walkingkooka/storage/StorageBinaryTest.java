@@ -28,9 +28,13 @@ import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -43,6 +47,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class StorageBinaryTest implements HasPathTesting,
     HasBinaryTesting,
     HasContentTypeTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<StorageBinary, JsonNodeMarshallContext>, StorageBinary, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<StorageBinary>,
     JsonNodeMarshallerUnmarshallerTesting<StorageBinary, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
     HashCodeEqualsDefinedTesting2<StorageBinary>,
@@ -303,6 +309,12 @@ public final class StorageBinaryTest implements HasPathTesting,
                 "  \"binary\": \"SGVsbG8=\"\n" +
                 "}"
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<StorageBinary, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final StorageBinary storageBinary,
+                final JsonNodeMarshallContext context) -> context.marshall(storageBinary);
     }
 
     @Override

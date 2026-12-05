@@ -26,9 +26,13 @@ import walkingkooka.net.header.MediaType;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Optional;
 
@@ -40,6 +44,8 @@ public final class StorageValueTest implements HasContentTypeTesting,
     HashCodeEqualsDefinedTesting2<StorageValue>,
     ToStringTesting,
     TreePrintableTesting,
+    JsonNodeMarshallerTesting2<JsonNodeMarshaller<StorageValue, JsonNodeMarshallContext>, StorageValue, JsonNodeMarshallContext>,
+    JsonNodeUnmarshallerTesting2<StorageValue>,
     JsonNodeMarshallerUnmarshallerTesting<StorageValue, JsonNodeMarshallUnmarshallContext>,
     PublicClassTesting<StorageValue>,
     HasValueTesting {
@@ -428,6 +434,12 @@ public final class StorageValueTest implements HasContentTypeTesting,
                 "}",
             StorageValue.with(PATH)
         );
+    }
+
+    @Override
+    public JsonNodeMarshaller<StorageValue, JsonNodeMarshallContext> createJsonMarshaller() {
+        return (final StorageValue storageValue,
+                final JsonNodeMarshallContext context) -> context.marshall(storageValue);
     }
 
     @Override
