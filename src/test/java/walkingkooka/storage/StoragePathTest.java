@@ -22,8 +22,7 @@ import walkingkooka.InvalidTextLengthException;
 import walkingkooka.collect.set.Sets;
 import walkingkooka.naming.PathSeparator;
 import walkingkooka.naming.PathTesting;
-import walkingkooka.reflect.ClassTesting2;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.test.ParseStringTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.printer.TreePrintableTesting;
@@ -44,22 +43,14 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 final public class StoragePathTest implements PathTesting<StoragePath, StorageName>,
-    ClassTesting2<StoragePath>,
-HasCurrentWorkingDirectoryTesting,
+    PublicClassTesting<StoragePath>,
+    HasCurrentWorkingDirectoryTesting,
     HasHomeDirectoryTesting,
     ParseStringTesting<StoragePath>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<StoragePath, JsonNodeMarshallContext>, StoragePath, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<StoragePath>,
     JsonNodeMarshallerUnmarshallerTesting<StoragePath, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
-
-    @Override
-    public void testAllConstructorsVisibility() {
-    }
-
-    @Override
-    public void testIfClassIsFinalIfAllConstructorsArePrivate() {
-    }
 
     // parse............................................................................................................
 
@@ -1380,16 +1371,11 @@ HasCurrentWorkingDirectoryTesting,
         );
     }
 
-    // ClassTesting.....................................................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<StoragePath> type() {
         return StoragePath.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 
     // ConstantTesting .................................................................................................
