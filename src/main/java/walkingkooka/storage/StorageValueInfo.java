@@ -158,6 +158,9 @@ public final class StorageValueInfo implements Comparable<StorageValueInfo>,
 
     static StorageValueInfo unmarshall(final JsonNode node,
                                        final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         StoragePath path = null;
         AuditInfo auditInfo = null;
 

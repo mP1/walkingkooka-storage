@@ -160,6 +160,9 @@ public final class StorageBinary implements HasPath<StoragePath>,
 
     static StorageBinary unmarshall(final JsonNode node,
                                     final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         StoragePath storagePath = null;
         Binary binary = null;
 
