@@ -551,6 +551,9 @@ final public class StoragePath
 
     static StoragePath unmarshall(final JsonNode node,
                                   final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         return parse(
             node.stringOrFail()
         );

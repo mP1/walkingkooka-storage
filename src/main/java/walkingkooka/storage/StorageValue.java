@@ -291,6 +291,9 @@ public final class StorageValue implements HasContentType,
 
     static StorageValue unmarshall(final JsonNode node,
                                    final JsonNodeUnmarshallContext context) {
+        Objects.requireNonNull(node, "node");
+        Objects.requireNonNull(context, "context");
+
         StoragePath path = null;
         Optional<MediaType> contentType = HasContentType.NO_CONTENT_TYPE;
         Optional<Object> value = null;

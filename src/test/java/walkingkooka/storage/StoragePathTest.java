@@ -33,6 +33,7 @@ import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallerTesting2;
 
 import java.util.Arrays;
@@ -48,7 +49,7 @@ final public class StoragePathTest implements PathTesting<StoragePath, StorageNa
     HasHomeDirectoryTesting,
     ParseStringTesting<StoragePath>,
     JsonNodeMarshallerTesting2<JsonNodeMarshaller<StoragePath, JsonNodeMarshallContext>, StoragePath, JsonNodeMarshallContext>,
-    JsonNodeUnmarshallerTesting2<StoragePath>,
+    JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<StoragePath, JsonNodeUnmarshallContext>, StoragePath, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<StoragePath, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
 
@@ -1018,12 +1019,8 @@ final public class StoragePathTest implements PathTesting<StoragePath, StorageNa
     }
 
     @Override
-    public StoragePath unmarshall(final JsonNode json,
-                                  final JsonNodeUnmarshallContext context) {
-        return StoragePath.unmarshall(
-            json,
-            context
-        );
+    public JsonNodeUnmarshaller<StoragePath, JsonNodeUnmarshallContext> createJsonNodeUnmarshaller() {
+        return StoragePath::unmarshall;
     }
 
     @Override
