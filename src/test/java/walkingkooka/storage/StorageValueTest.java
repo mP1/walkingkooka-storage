@@ -438,7 +438,7 @@ public final class StorageValueTest implements HasContentTypeTesting,
     }
 
     @Override
-    public JsonNodeMarshaller<StorageValue, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<StorageValue, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final StorageValue storageValue,
                 final JsonNodeMarshallContext context) -> context.marshall(storageValue);
     }
