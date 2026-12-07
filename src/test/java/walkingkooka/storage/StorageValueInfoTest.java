@@ -298,7 +298,7 @@ public final class StorageValueInfoTest implements ComparableTesting2<StorageVal
     }
 
     @Override
-    public JsonNodeMarshaller<StorageValueInfo, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<StorageValueInfo, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final StorageValueInfo storageValueInfo,
                 final JsonNodeMarshallContext context) -> context.marshall(storageValueInfo);
     }

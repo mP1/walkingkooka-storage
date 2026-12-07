@@ -268,7 +268,7 @@ public class StoragePathListTest implements ListTesting2<StoragePathList, Storag
     }
 
     @Override
-    public JsonNodeMarshaller<StoragePathList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<StoragePathList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final StoragePathList storagePathList,
                 final JsonNodeMarshallContext context) -> context.marshall(storagePathList);
     }

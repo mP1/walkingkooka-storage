@@ -1013,7 +1013,7 @@ final public class StoragePathTest implements PathTesting<StoragePath, StorageNa
     }
 
     @Override
-    public JsonNodeMarshaller<StoragePath, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<StoragePath, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final StoragePath storagePath,
                 final JsonNodeMarshallContext context) -> context.marshall(storagePath);
     }

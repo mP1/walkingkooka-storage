@@ -325,7 +325,7 @@ public class StorageValueInfoListTest implements ListTesting2<StorageValueInfoLi
     }
 
     @Override
-    public JsonNodeMarshaller<StorageValueInfoList, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<StorageValueInfoList, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final StorageValueInfoList storageValueInfoList,
                 final JsonNodeMarshallContext context) -> context.marshall(storageValueInfoList);
     }

@@ -312,7 +312,7 @@ public final class StorageBinaryTest implements HasPathTesting,
     }
 
     @Override
-    public JsonNodeMarshaller<StorageBinary, JsonNodeMarshallContext> createJsonMarshaller() {
+    public JsonNodeMarshaller<StorageBinary, JsonNodeMarshallContext> createJsonNodeMarshaller() {
         return (final StorageBinary storageBinary,
                 final JsonNodeMarshallContext context) -> context.marshall(storageBinary);
     }
