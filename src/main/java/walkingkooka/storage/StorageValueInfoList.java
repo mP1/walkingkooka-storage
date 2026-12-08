@@ -30,6 +30,7 @@ import walkingkooka.text.printer.TreePrintable;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.time.LocalDateTime;
@@ -49,6 +50,7 @@ public final class StorageValueInfoList extends AbstractList<StorageValueInfo>
     HasOptionalLastModified,
     HasText,
     HasMultiLineText,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     /**
@@ -125,7 +127,10 @@ public final class StorageValueInfoList extends AbstractList<StorageValueInfo>
         );
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         return context.marshallCollection(this.infos);
     }
 
