@@ -32,6 +32,7 @@ import walkingkooka.tree.json.JsonObject;
 import walkingkooka.tree.json.JsonPropertyName;
 import walkingkooka.tree.json.marshall.JsonNodeContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallable;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 
 import java.util.Objects;
@@ -45,6 +46,7 @@ public final class StorageValue implements HasContentType,
     HasValue<Optional<Object>>,
     HasId<Optional<StoragePath>>,
     HasPath<StoragePath>,
+    JsonNodeMarshallable<JsonNodeMarshallContext>,
     TreePrintable {
 
     public final static Optional<Object> NO_VALUE = Optional.empty();
@@ -340,7 +342,10 @@ public final class StorageValue implements HasContentType,
             .setContentType(contentType);
     }
 
-    private JsonNode marshall(final JsonNodeMarshallContext context) {
+    @Override
+    public JsonNode marshall(final JsonNodeMarshallContext context) {
+        Objects.requireNonNull(context, "context");
+
         JsonObject json = JsonNode.object()
             .set(
                 PATH_PROPERTY,
