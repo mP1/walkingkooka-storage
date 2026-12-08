@@ -29,8 +29,7 @@ import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.JsonNode;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -48,7 +47,7 @@ final public class StoragePathTest implements PathTesting<StoragePath, StorageNa
     HasCurrentWorkingDirectoryTesting,
     HasHomeDirectoryTesting,
     ParseStringTesting<StoragePath>,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<StoragePath, JsonNodeMarshallContext>, StoragePath, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<StoragePath, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<StoragePath, JsonNodeUnmarshallContext>, StoragePath, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<StoragePath, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting {
@@ -1013,9 +1012,8 @@ final public class StoragePathTest implements PathTesting<StoragePath, StorageNa
     }
 
     @Override
-    public JsonNodeMarshaller<StoragePath, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final StoragePath storagePath,
-                final JsonNodeMarshallContext context) -> context.marshall(storagePath);
+    public StoragePath createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
