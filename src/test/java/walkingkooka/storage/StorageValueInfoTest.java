@@ -30,8 +30,7 @@ import walkingkooka.text.HasTextTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -49,7 +48,7 @@ public final class StorageValueInfoTest implements ComparableTesting2<StorageVal
     HasLastModifiedTesting,
     HasTextTesting,
     TreePrintableTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<StorageValueInfo, JsonNodeMarshallContext>, StorageValueInfo, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<StorageValueInfo, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<StorageValueInfo, JsonNodeUnmarshallContext>, StorageValueInfo, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<StorageValueInfo, JsonNodeMarshallUnmarshallContext>,
     IteratorTesting {
@@ -298,9 +297,8 @@ public final class StorageValueInfoTest implements ComparableTesting2<StorageVal
     }
 
     @Override
-    public JsonNodeMarshaller<StorageValueInfo, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final StorageValueInfo storageValueInfo,
-                final JsonNodeMarshallContext context) -> context.marshall(storageValueInfo);
+    public StorageValueInfo createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
