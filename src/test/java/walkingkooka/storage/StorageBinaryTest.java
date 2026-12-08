@@ -29,8 +29,7 @@ import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallUnmarshallContext;
-import walkingkooka.tree.json.marshall.JsonNodeMarshaller;
-import walkingkooka.tree.json.marshall.JsonNodeMarshallerTesting2;
+import walkingkooka.tree.json.marshall.JsonNodeMarshallableTesting2;
 import walkingkooka.tree.json.marshall.JsonNodeMarshallerUnmarshallerTesting;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshallContext;
 import walkingkooka.tree.json.marshall.JsonNodeUnmarshaller;
@@ -47,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public final class StorageBinaryTest implements HasPathTesting,
     HasBinaryTesting,
     HasContentTypeTesting,
-    JsonNodeMarshallerTesting2<JsonNodeMarshaller<StorageBinary, JsonNodeMarshallContext>, StorageBinary, JsonNodeMarshallContext>,
+    JsonNodeMarshallableTesting2<StorageBinary, JsonNodeMarshallContext>,
     JsonNodeUnmarshallerTesting2<JsonNodeUnmarshaller<StorageBinary, JsonNodeUnmarshallContext>, StorageBinary, JsonNodeUnmarshallContext>,
     JsonNodeMarshallerUnmarshallerTesting<StorageBinary, JsonNodeMarshallUnmarshallContext>,
     TreePrintableTesting,
@@ -312,9 +311,8 @@ public final class StorageBinaryTest implements HasPathTesting,
     }
 
     @Override
-    public JsonNodeMarshaller<StorageBinary, JsonNodeMarshallContext> createJsonNodeMarshaller() {
-        return (final StorageBinary storageBinary,
-                final JsonNodeMarshallContext context) -> context.marshall(storageBinary);
+    public StorageBinary createJsonNodeMarshallable() {
+        return this.createJsonNodeMarshallingValue();
     }
 
     @Override
