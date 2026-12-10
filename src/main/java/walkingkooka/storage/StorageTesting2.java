@@ -20,6 +20,7 @@ package walkingkooka.storage;
 import org.junit.jupiter.api.Test;
 import walkingkooka.environment.HasAuditInfoTesting;
 import walkingkooka.reflect.ClassTesting;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -27,6 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public interface StorageTesting2<S extends Storage<C>, C extends StorageContext> extends StorageTesting,
     ClassTesting<S>,
     HasAuditInfoTesting,
+    ThrowableTesting,
     TreePrintableTesting {
 
     // canRead..........................................................................................................
@@ -236,39 +238,35 @@ public interface StorageTesting2<S extends Storage<C>, C extends StorageContext>
 
     @Test
     default void testListWithNegativeOffsetFails() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> this.createStorage()
-                .list(
-                    StoragePath.ROOT,
-                    -1,
-                    1,
-                    this.createContext()
-                )
-        );
-
-        this.checkEquals(
-            "Invalid offset -1 < 0",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createStorage()
+                    .list(
+                        StoragePath.ROOT,
+                        -1,
+                        1,
+                        this.createContext()
+                    )
+            ),
+            "Invalid offset -1 < 0"
         );
     }
 
     @Test
     default void testListWithNegativeCountFails() {
-        final IllegalArgumentException thrown = assertThrows(
-            IllegalArgumentException.class,
-            () -> this.createStorage()
-                .list(
-                    StoragePath.ROOT,
-                    0,
-                    -1,
-                    this.createContext()
-                )
-        );
-
-        this.checkEquals(
-            "Invalid count -1 < 0",
-            thrown.getMessage()
+        this.getMessageAndCheck(
+            assertThrows(
+                IllegalArgumentException.class,
+                () -> this.createStorage()
+                    .list(
+                        StoragePath.ROOT,
+                        0,
+                        -1,
+                        this.createContext()
+                    )
+            ),
+            "Invalid count -1 < 0"
         );
     }
 
