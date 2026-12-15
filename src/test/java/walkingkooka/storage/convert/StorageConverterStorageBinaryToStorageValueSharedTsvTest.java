@@ -112,7 +112,7 @@ public final class StorageConverterStorageBinaryToStorageValueSharedTsvTest exte
     public void testToString() {
         this.toStringAndCheck(
             this.createConverter(),
-            "StorageBinary *.tsv | text/tab-separated-values to StorageValue"
+            "StorageBinary *.tsv | text/tsv to StorageValue"
         );
     }
 
