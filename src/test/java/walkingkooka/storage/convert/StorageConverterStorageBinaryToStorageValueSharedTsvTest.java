@@ -59,7 +59,7 @@ public final class StorageConverterStorageBinaryToStorageValueSharedTsvTest exte
                 .setValue(
                     Optional.of(list)
                 ).setContentType(
-                    Optional.of(MediaType.TEXT_TAB_SEPARATED_VALUES)
+                    Optional.of(MediaType.TEXT_TSV)
                 )
         );
     }
