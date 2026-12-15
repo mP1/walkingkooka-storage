@@ -53,7 +53,7 @@ final class StorageConverterStorageValueToStorageBinarySharedTsv<C extends Stora
 
     @Override
     MediaType contentType() {
-        return MediaType.TEXT_TAB_SEPARATED_VALUES;
+        return MediaType.TEXT_TSV;
     }
 
     @Override

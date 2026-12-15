@@ -42,7 +42,7 @@ public final class StorageConverterStorageValueToStorageBinarySharedTsvTest exte
         .concat("def")
         .concat("g h i");
 
-    private final static Optional<MediaType> CONTENT_TYPE = Optional.of(MediaType.TEXT_TAB_SEPARATED_VALUES);
+    private final static Optional<MediaType> CONTENT_TYPE = Optional.of(MediaType.TEXT_TSV);
 
     @Test
     public void testConvertStorageValueTsvFileExtensionWithoutContentTypeToStringFails() {
