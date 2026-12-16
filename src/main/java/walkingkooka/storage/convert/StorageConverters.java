@@ -68,6 +68,13 @@ public final class StorageConverters implements PublicStaticHelper {
     }
 
     /**
+     * {see StorageConverterStorageBinaryToStorageValueSharedPipe}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageBinaryToStorageValuePipe() {
+        return StorageConverterStorageBinaryToStorageValueSharedPipe.instance();
+    }
+
+    /**
      * {see StorageConverterStorageBinaryToStorageValueSharedTsv}
      */
     public static <C extends StorageConverterContext> Converter<C> storageBinaryToStorageValueTsv() {
