@@ -154,7 +154,7 @@ public final class StorageConverters implements PublicStaticHelper {
     /**
      * {@see StorageConverterStorageValueToStorageBinarySharedSemiColonStringList}
      */
-    public static <C extends StorageConverterContext> Converter<C> storageValueToStorageBinarySemiColon() {
+    public static <C extends StorageConverterContext> Converter<C> storageValueToStorageBinarySemiColonStringList() {
         return StorageConverterStorageValueToStorageBinarySharedSemiColonStringList.instance();
     }
 
