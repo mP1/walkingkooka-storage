@@ -34,7 +34,7 @@ import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
-public final class StorageConverterStorageBinaryToStorageValueSharedPipeTest extends StorageConverterStorageBinaryToStorageValueSharedTestCase<StorageConverterStorageBinaryToStorageValueSharedPipe<FakeStorageConverterContext>> {
+public final class StorageConverterStorageBinaryToStorageValueSharedPipeStringListTest extends StorageConverterStorageBinaryToStorageValueSharedTestCase<StorageConverterStorageBinaryToStorageValueSharedPipeStringList<FakeStorageConverterContext>> {
 
     private final static Charset CHARSET = StandardCharsets.UTF_8;
 
@@ -65,8 +65,8 @@ public final class StorageConverterStorageBinaryToStorageValueSharedPipeTest ext
     }
 
     @Override
-    public StorageConverterStorageBinaryToStorageValueSharedPipe<FakeStorageConverterContext> createConverter() {
-        return StorageConverterStorageBinaryToStorageValueSharedPipe.instance();
+    public StorageConverterStorageBinaryToStorageValueSharedPipeStringList<FakeStorageConverterContext> createConverter() {
+        return StorageConverterStorageBinaryToStorageValueSharedPipeStringList.instance();
     }
 
     @Override
@@ -117,7 +117,7 @@ public final class StorageConverterStorageBinaryToStorageValueSharedPipeTest ext
     }
 
     @Override
-    public Class<StorageConverterStorageBinaryToStorageValueSharedPipe<FakeStorageConverterContext>> type() {
-        return Cast.to(StorageConverterStorageBinaryToStorageValueSharedPipe.class);
+    public Class<StorageConverterStorageBinaryToStorageValueSharedPipeStringList<FakeStorageConverterContext>> type() {
+        return Cast.to(StorageConverterStorageBinaryToStorageValueSharedPipeStringList.class);
     }
 }

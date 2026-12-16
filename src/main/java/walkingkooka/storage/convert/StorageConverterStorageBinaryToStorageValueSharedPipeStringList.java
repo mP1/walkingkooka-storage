@@ -31,18 +31,18 @@ import walkingkooka.storage.StorageBinary;
  * <li>Convert {@link StorageBinary} to a {@link String}, which is expected to hold PIPE and then convert that to a {@link PipeStringList}</li>
  * </ul>
  */
-final class StorageConverterStorageBinaryToStorageValueSharedPipe<C extends StorageConverterContext> extends StorageConverterStorageBinaryToStorageValueShared<C> {
+final class StorageConverterStorageBinaryToStorageValueSharedPipeStringList<C extends StorageConverterContext> extends StorageConverterStorageBinaryToStorageValueShared<C> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageConverterContext> StorageConverterStorageBinaryToStorageValueSharedPipe<C> instance() {
+    static <C extends StorageConverterContext> StorageConverterStorageBinaryToStorageValueSharedPipeStringList<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    private final static StorageConverterStorageBinaryToStorageValueSharedPipe INSTANCE = new StorageConverterStorageBinaryToStorageValueSharedPipe<>();
+    private final static StorageConverterStorageBinaryToStorageValueSharedPipeStringList INSTANCE = new StorageConverterStorageBinaryToStorageValueSharedPipeStringList<>();
 
-    private StorageConverterStorageBinaryToStorageValueSharedPipe() {
+    private StorageConverterStorageBinaryToStorageValueSharedPipeStringList() {
         super();
     }
 
