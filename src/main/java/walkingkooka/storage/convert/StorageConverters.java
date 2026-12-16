@@ -75,6 +75,13 @@ public final class StorageConverters implements PublicStaticHelper {
     }
 
     /**
+     * {see StorageConverterStorageBinaryToStorageValueSharedSemiColon}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageBinaryToStorageValueSemiColon() {
+        return StorageConverterStorageBinaryToStorageValueSharedSemiColon.instance();
+    }
+
+    /**
      * {see StorageConverterStorageBinaryToStorageValueSharedTsv}
      */
     public static <C extends StorageConverterContext> Converter<C> storageBinaryToStorageValueTsv() {
