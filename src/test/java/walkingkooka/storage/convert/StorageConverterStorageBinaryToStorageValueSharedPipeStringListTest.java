@@ -59,7 +59,7 @@ public final class StorageConverterStorageBinaryToStorageValueSharedPipeStringLi
                 .setValue(
                     Optional.of(list)
                 ).setContentType(
-                    Optional.of(MediaType.TEXT_PIPE)
+                    Optional.of(MediaType.TEXT_PIPE_STRING_LIST)
                 )
         );
     }

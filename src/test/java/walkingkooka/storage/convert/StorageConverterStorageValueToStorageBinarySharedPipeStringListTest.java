@@ -42,7 +42,7 @@ public final class StorageConverterStorageValueToStorageBinarySharedPipeStringLi
 
     private final static StoragePath STORAGE_PATH_PIPE = StoragePath.parse("/dir/letters.psv");
 
-    private final static Optional<MediaType> CONTENT_TYPE = Optional.of(MediaType.TEXT_PIPE);
+    private final static Optional<MediaType> CONTENT_TYPE = Optional.of(MediaType.TEXT_PIPE_STRING_LIST);
 
     @Test
     public void testConvertStorageValuePipeWithoutContentTypeToStringFails() {
