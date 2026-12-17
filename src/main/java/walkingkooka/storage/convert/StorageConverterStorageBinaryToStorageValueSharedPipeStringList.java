@@ -53,7 +53,7 @@ final class StorageConverterStorageBinaryToStorageValueSharedPipeStringList<C ex
 
     @Override
     MediaType contentType() {
-        return MediaType.TEXT_PIPE;
+        return MediaType.TEXT_PIPE_STRING_LIST;
     }
 
     @Override
