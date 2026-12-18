@@ -53,7 +53,7 @@ final class StorageConverterStorageBinaryToStorageValueSharedSemiColon<C extends
 
     @Override
     MediaType contentType() {
-        return MediaType.TEXT_SEMI_COLON_LIST;
+        return MediaType.TEXT_SEMI_COLON_STRING_LIST;
     }
 
     @Override
