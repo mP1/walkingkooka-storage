@@ -42,7 +42,7 @@ public final class StorageConverterStorageValueToStorageBinarySharedSemiColonStr
 
     private final static StoragePath STORAGE_PATH_SEMI_COLON = StoragePath.parse("/dir/letters.ssv");
 
-    private final static Optional<MediaType> CONTENT_TYPE = Optional.of(MediaType.TEXT_SEMI_COLON_LIST);
+    private final static Optional<MediaType> CONTENT_TYPE = Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST);
 
     @Test
     public void testConvertStorageValueSemiColonWithoutContentTypeToStringFails() {

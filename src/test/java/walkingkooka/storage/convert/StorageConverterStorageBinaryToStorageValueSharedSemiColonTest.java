@@ -59,7 +59,7 @@ public final class StorageConverterStorageBinaryToStorageValueSharedSemiColonTes
                 .setValue(
                     Optional.of(list)
                 ).setContentType(
-                    Optional.of(MediaType.TEXT_SEMI_COLON_LIST)
+                    Optional.of(MediaType.TEXT_SEMI_COLON_STRING_LIST)
                 )
         );
     }
