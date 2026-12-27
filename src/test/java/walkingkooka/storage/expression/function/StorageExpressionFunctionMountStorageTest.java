@@ -27,7 +27,7 @@ import walkingkooka.storage.StorageTesting;
 import walkingkooka.storage.Storages;
 import walkingkooka.storage.expression.function.StorageExpressionFunctionTestCase.TestStorageExpressionEvaluationContext;
 
-public final class StorageExpressionFunctionMountTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionMount<TestStorageExpressionEvaluationContext>, Void>
+public final class StorageExpressionFunctionMountStorageTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionMountStorage<TestStorageExpressionEvaluationContext>, Void>
     implements StorageTesting {
 
     private final static StoragePath PATH = StoragePath.parse("/mount1/");
@@ -42,7 +42,7 @@ public final class StorageExpressionFunctionMountTest extends StorageExpressionF
         final Storage<TestStorageExpressionEvaluationContext> mounted = Storages.treeMapStore();
 
         this.applyAndCheck(
-            StorageExpressionFunctionMount.instance(),
+            StorageExpressionFunctionMountStorage.instance(),
             Lists.of(
                 PATH,
                 mounted
@@ -65,8 +65,8 @@ public final class StorageExpressionFunctionMountTest extends StorageExpressionF
     }
 
     @Override
-    public StorageExpressionFunctionMount<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionMount.instance();
+    public StorageExpressionFunctionMountStorage<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionMountStorage.instance();
     }
 
     @Override
@@ -84,7 +84,7 @@ public final class StorageExpressionFunctionMountTest extends StorageExpressionF
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionMount.instance(),
+            StorageExpressionFunctionMountStorage.instance(),
             "mountStorage"
         );
     }
@@ -92,7 +92,7 @@ public final class StorageExpressionFunctionMountTest extends StorageExpressionF
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionMount<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionMount.class);
+    public Class<StorageExpressionFunctionMountStorage<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionMountStorage.class);
     }
 }

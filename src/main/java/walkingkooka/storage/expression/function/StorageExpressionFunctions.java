@@ -67,10 +67,10 @@ public final class StorageExpressionFunctions implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageExpressionFunctionMount}
+     * {@see StorageExpressionFunctionMountStorage}
      */
     public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Void, C> mountStorage() {
-        return StorageExpressionFunctionMount.instance();
+        return StorageExpressionFunctionMountStorage.instance();
     }
 
     /**
