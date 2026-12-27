@@ -28,18 +28,18 @@ import java.util.List;
 /**
  * Lists the entries for a given {@link StoragePath}.
  */
-final class StorageExpressionFunctionList<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, StorageValueInfoList> {
+final class StorageExpressionFunctionListStorage<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, StorageValueInfoList> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionList<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionListStorage<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionList<?> INSTANCE = new StorageExpressionFunctionList<>();
+    final static StorageExpressionFunctionListStorage<?> INSTANCE = new StorageExpressionFunctionListStorage<>();
 
-    private StorageExpressionFunctionList() {
+    private StorageExpressionFunctionListStorage() {
         super("listStorage");
     }
 
