@@ -81,10 +81,10 @@ public final class StorageExpressionFunctions implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageExpressionFunctionRead}
+     * {@see StorageExpressionFunctionReadStorage}
      */
     public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Object, C> readStorage() {
-        return StorageExpressionFunctionRead.instance();
+        return StorageExpressionFunctionReadStorage.instance();
     }
 
     /**

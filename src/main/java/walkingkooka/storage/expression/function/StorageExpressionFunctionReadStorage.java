@@ -28,18 +28,18 @@ import java.util.List;
 /**
  * Reads the {@link StoragePath} returning the value or throwing {@link walkingkooka.storage.InvalidStoragePathException}.
  */
-final class StorageExpressionFunctionRead<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Object> {
+final class StorageExpressionFunctionReadStorage<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Object> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionRead<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionReadStorage<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionRead<?> INSTANCE = new StorageExpressionFunctionRead<>();
+    final static StorageExpressionFunctionReadStorage<?> INSTANCE = new StorageExpressionFunctionReadStorage<>();
 
-    private StorageExpressionFunctionRead() {
+    private StorageExpressionFunctionReadStorage() {
         super("readStorage");
     }
 
