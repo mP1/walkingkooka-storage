@@ -123,10 +123,10 @@ public final class StorageExpressionFunctions implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageExpressionFunctionUnmount}
+     * {@see StorageExpressionFunctionUnmountStorage}
      */
     public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Void, C> unmountStorage() {
-        return StorageExpressionFunctionUnmount.instance();
+        return StorageExpressionFunctionUnmountStorage.instance();
     }
 
     /**

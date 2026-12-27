@@ -27,18 +27,18 @@ import java.util.List;
 /**
  * Unmounts a mount given its {@link StoragePath}.
  */
-final class StorageExpressionFunctionUnmount<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
+final class StorageExpressionFunctionUnmountStorage<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionUnmount<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionUnmountStorage<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionUnmount<?> INSTANCE = new StorageExpressionFunctionUnmount<>();
+    final static StorageExpressionFunctionUnmountStorage<?> INSTANCE = new StorageExpressionFunctionUnmountStorage<>();
 
-    private StorageExpressionFunctionUnmount() {
+    private StorageExpressionFunctionUnmountStorage() {
         super("unmountStorage");
     }
 
