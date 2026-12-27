@@ -31,10 +31,10 @@ import java.util.List;
 public final class StorageExpressionFunctions implements PublicStaticHelper {
 
     /**
-     * {@see StorageExpressionFunctionDelete}
+     * {@see StorageExpressionFunctionDeleteStorage}
      */
     public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Void, C> deleteStorage() {
-        return StorageExpressionFunctionDelete.instance();
+        return StorageExpressionFunctionDeleteStorage.instance();
     }
 
     /**

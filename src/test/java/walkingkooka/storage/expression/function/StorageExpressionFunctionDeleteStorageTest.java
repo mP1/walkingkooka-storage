@@ -28,7 +28,7 @@ import walkingkooka.storage.expression.function.StorageExpressionFunctionTestCas
 
 import java.util.Optional;
 
-public final class StorageExpressionFunctionDeleteTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionDelete<TestStorageExpressionEvaluationContext>, Void> {
+public final class StorageExpressionFunctionDeleteStorageTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionDeleteStorage<TestStorageExpressionEvaluationContext>, Void> {
 
     private final static StoragePath PATH = StoragePath.parse("/dir1/file2.txt");
 
@@ -46,7 +46,7 @@ public final class StorageExpressionFunctionDeleteTest extends StorageExpression
         );
 
         this.applyAndCheck(
-            StorageExpressionFunctionDelete.instance(),
+            StorageExpressionFunctionDeleteStorage.instance(),
             Lists.of(PATH),
             context,
             null
@@ -67,7 +67,7 @@ public final class StorageExpressionFunctionDeleteTest extends StorageExpression
         final TestStorageExpressionEvaluationContext context = this.createContext(storage);
 
         this.applyAndCheck(
-            StorageExpressionFunctionDelete.instance(),
+            StorageExpressionFunctionDeleteStorage.instance(),
             Lists.of(PATH),
             context,
             null
@@ -75,8 +75,8 @@ public final class StorageExpressionFunctionDeleteTest extends StorageExpression
     }
 
     @Override
-    public StorageExpressionFunctionDelete<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionDelete.instance();
+    public StorageExpressionFunctionDeleteStorage<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionDeleteStorage.instance();
     }
 
     @Override
@@ -94,7 +94,7 @@ public final class StorageExpressionFunctionDeleteTest extends StorageExpression
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionDelete.instance(),
+            StorageExpressionFunctionDeleteStorage.instance(),
             "deleteStorage"
         );
     }
@@ -102,7 +102,7 @@ public final class StorageExpressionFunctionDeleteTest extends StorageExpression
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionDelete<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionDelete.class);
+    public Class<StorageExpressionFunctionDeleteStorage<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionDeleteStorage.class);
     }
 }
