@@ -37,7 +37,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class StorageExpressionFunctionReadTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionRead<TestStorageExpressionEvaluationContext>, Object>
+public final class StorageExpressionFunctionReadStorageTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionReadStorage<TestStorageExpressionEvaluationContext>, Object>
     implements ThrowableTesting {
 
     private final static StoragePath PATH = StoragePath.parse("/dir1/file2.json");
@@ -86,8 +86,8 @@ public final class StorageExpressionFunctionReadTest extends StorageExpressionFu
     }
 
     @Override
-    public StorageExpressionFunctionRead<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionRead.instance();
+    public StorageExpressionFunctionReadStorage<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionReadStorage.instance();
     }
 
     @Override
@@ -163,7 +163,7 @@ public final class StorageExpressionFunctionReadTest extends StorageExpressionFu
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionRead.instance(),
+            StorageExpressionFunctionReadStorage.instance(),
             "readStorage"
         );
     }
@@ -171,7 +171,7 @@ public final class StorageExpressionFunctionReadTest extends StorageExpressionFu
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionRead<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionRead.class);
+    public Class<StorageExpressionFunctionReadStorage<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionReadStorage.class);
     }
 }
