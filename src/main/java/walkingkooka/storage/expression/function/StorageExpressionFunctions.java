@@ -130,10 +130,10 @@ public final class StorageExpressionFunctions implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageExpressionFunctionWrite}
+     * {@see StorageExpressionFunctionWriteStorage}
      */
     public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Void, C> writeStorage() {
-        return StorageExpressionFunctionWrite.instance();
+        return StorageExpressionFunctionWriteStorage.instance();
     }
 
     /**
