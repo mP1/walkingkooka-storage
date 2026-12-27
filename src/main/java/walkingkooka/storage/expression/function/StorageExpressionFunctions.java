@@ -95,10 +95,10 @@ public final class StorageExpressionFunctions implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageExpressionFunctionScript}
+     * {@see StorageExpressionFunctionRunScript}
      */
-    public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Object, C> script() {
-        return StorageExpressionFunctionScript.instance();
+    public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<Object, C> runScript() {
+        return StorageExpressionFunctionRunScript.instance();
     }
 
     /**

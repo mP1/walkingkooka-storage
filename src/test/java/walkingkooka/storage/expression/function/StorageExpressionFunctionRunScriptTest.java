@@ -35,7 +35,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class StorageExpressionFunctionScriptTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionScript<TestStorageExpressionEvaluationContext>, Object>
+public final class StorageExpressionFunctionRunScriptTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionRunScript<TestStorageExpressionEvaluationContext>, Object>
     implements ThrowableTesting {
 
     private final static StoragePath SCRIPT = StoragePath.parse("/dir1/script.sh");
@@ -75,8 +75,8 @@ public final class StorageExpressionFunctionScriptTest extends StorageExpression
     }
 
     @Override
-    public StorageExpressionFunctionScript<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionScript.instance();
+    public StorageExpressionFunctionRunScript<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionRunScript.instance();
     }
 
     @Override
@@ -148,15 +148,15 @@ public final class StorageExpressionFunctionScriptTest extends StorageExpression
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionScript.instance(),
-            "script"
+            StorageExpressionFunctionRunScript.instance(),
+            "runScript"
         );
     }
 
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionScript<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionScript.class);
+    public Class<StorageExpressionFunctionRunScript<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionRunScript.class);
     }
 }
