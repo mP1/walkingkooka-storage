@@ -31,18 +31,18 @@ import java.util.Optional;
 /**
  * Writes some text to {@link walkingkooka.storage.Storage}.
  */
-final class StorageExpressionFunctionWriteText<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
+final class StorageExpressionFunctionWriteStorageText<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionWriteText<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionWriteStorageText<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionWriteText<?> INSTANCE = new StorageExpressionFunctionWriteText<>();
+    final static StorageExpressionFunctionWriteStorageText<?> INSTANCE = new StorageExpressionFunctionWriteStorageText<>();
 
-    private StorageExpressionFunctionWriteText() {
+    private StorageExpressionFunctionWriteStorageText() {
         super("writeStorageText");
     }
 
