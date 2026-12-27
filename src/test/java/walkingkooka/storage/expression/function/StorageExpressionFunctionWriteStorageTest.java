@@ -30,7 +30,7 @@ import walkingkooka.tree.expression.ExpressionNumberKind;
 
 import java.util.Optional;
 
-public final class StorageExpressionFunctionWriteTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionWrite<TestStorageExpressionEvaluationContext>, Void> {
+public final class StorageExpressionFunctionWriteStorageTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionWriteStorage<TestStorageExpressionEvaluationContext>, Void> {
 
     private final static StoragePath PATH = StoragePath.parse("/dir1/file2.doesnt.matter");
 
@@ -43,7 +43,7 @@ public final class StorageExpressionFunctionWriteTest extends StorageExpressionF
         final TestStorageExpressionEvaluationContext context = new TestStorageExpressionEvaluationContext(storage);
 
         this.applyAndCheck(
-            StorageExpressionFunctionWrite.instance(),
+            StorageExpressionFunctionWriteStorage.instance(),
             Lists.of(
                 PATH,
                 VALUE
@@ -63,8 +63,8 @@ public final class StorageExpressionFunctionWriteTest extends StorageExpressionF
     }
 
     @Override
-    public StorageExpressionFunctionWrite<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionWrite.instance();
+    public StorageExpressionFunctionWriteStorage<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionWriteStorage.instance();
     }
 
     @Override
@@ -82,7 +82,7 @@ public final class StorageExpressionFunctionWriteTest extends StorageExpressionF
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionWrite.instance(),
+            StorageExpressionFunctionWriteStorage.instance(),
             "writeStorage"
         );
     }
@@ -90,7 +90,7 @@ public final class StorageExpressionFunctionWriteTest extends StorageExpressionF
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionWrite<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionWrite.class);
+    public Class<StorageExpressionFunctionWriteStorage<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionWriteStorage.class);
     }
 }
