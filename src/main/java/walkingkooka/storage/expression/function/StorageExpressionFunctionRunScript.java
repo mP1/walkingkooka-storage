@@ -28,19 +28,19 @@ import java.util.List;
 /**
  * Reads a file containing a script from {@link walkingkooka.storage.Storage} and executes it.
  */
-final class StorageExpressionFunctionScript<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Object> {
+final class StorageExpressionFunctionRunScript<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Object> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionScript<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionRunScript<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionScript<?> INSTANCE = new StorageExpressionFunctionScript<>();
+    final static StorageExpressionFunctionRunScript<?> INSTANCE = new StorageExpressionFunctionRunScript<>();
 
-    private StorageExpressionFunctionScript() {
-        super("script");
+    private StorageExpressionFunctionRunScript() {
+        super("runScript");
     }
 
     @Override
