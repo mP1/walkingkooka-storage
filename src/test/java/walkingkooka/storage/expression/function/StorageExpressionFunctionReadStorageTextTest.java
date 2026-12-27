@@ -37,7 +37,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class StorageExpressionFunctionReadTextTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionReadText<TestStorageExpressionEvaluationContext>, String>
+public final class StorageExpressionFunctionReadStorageTextTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionReadStorageText<TestStorageExpressionEvaluationContext>, String>
     implements ThrowableTesting {
 
     private final static StoragePath PATH = StoragePath.parse("/dir1/file2.json");
@@ -88,8 +88,8 @@ public final class StorageExpressionFunctionReadTextTest extends StorageExpressi
     }
 
     @Override
-    public StorageExpressionFunctionReadText<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionReadText.instance();
+    public StorageExpressionFunctionReadStorageText<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionReadStorageText.instance();
     }
 
     @Override
@@ -167,7 +167,7 @@ public final class StorageExpressionFunctionReadTextTest extends StorageExpressi
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionReadText.instance(),
+            StorageExpressionFunctionReadStorageText.instance(),
             "readStorageText"
         );
     }
@@ -175,7 +175,7 @@ public final class StorageExpressionFunctionReadTextTest extends StorageExpressi
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionReadText<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionReadText.class);
+    public Class<StorageExpressionFunctionReadStorageText<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionReadStorageText.class);
     }
 }

@@ -29,18 +29,18 @@ import java.util.List;
 /**
  * Reads a storage entry and converts it to {@link String}, using the {@link StoragePath} to pick a {@link walkingkooka.convert.Converter}.
  */
-final class StorageExpressionFunctionReadText<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, String> {
+final class StorageExpressionFunctionReadStorageText<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, String> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionReadText<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionReadStorageText<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionReadText<?> INSTANCE = new StorageExpressionFunctionReadText<>();
+    final static StorageExpressionFunctionReadStorageText<?> INSTANCE = new StorageExpressionFunctionReadStorageText<>();
 
-    private StorageExpressionFunctionReadText() {
+    private StorageExpressionFunctionReadStorageText() {
         super("readStorageText");
     }
 
