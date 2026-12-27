@@ -27,18 +27,18 @@ import java.util.List;
 /**
  * Deletes a storage entry.
  */
-final class StorageExpressionFunctionDelete<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
+final class StorageExpressionFunctionDeleteStorage<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionDelete<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionDeleteStorage<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionDelete<?> INSTANCE = new StorageExpressionFunctionDelete<>();
+    final static StorageExpressionFunctionDeleteStorage<?> INSTANCE = new StorageExpressionFunctionDeleteStorage<>();
 
-    private StorageExpressionFunctionDelete() {
+    private StorageExpressionFunctionDeleteStorage() {
         super("deleteStorage");
     }
 
