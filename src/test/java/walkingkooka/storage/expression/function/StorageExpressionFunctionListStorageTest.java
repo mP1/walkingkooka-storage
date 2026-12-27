@@ -29,7 +29,7 @@ import walkingkooka.storage.expression.function.StorageExpressionFunctionTestCas
 
 import java.util.List;
 
-public final class StorageExpressionFunctionListTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionList<TestStorageExpressionEvaluationContext>, StorageValueInfoList>
+public final class StorageExpressionFunctionListStorageTest extends StorageExpressionFunctionTestCase<StorageExpressionFunctionListStorage<TestStorageExpressionEvaluationContext>, StorageValueInfoList>
     implements AuditInfoTesting {
 
     private final static StoragePath PATH = StoragePath.parse("/dir1/");
@@ -69,8 +69,8 @@ public final class StorageExpressionFunctionListTest extends StorageExpressionFu
     }
 
     @Override
-    public StorageExpressionFunctionList<TestStorageExpressionEvaluationContext> createBiFunction() {
-        return StorageExpressionFunctionList.instance();
+    public StorageExpressionFunctionListStorage<TestStorageExpressionEvaluationContext> createBiFunction() {
+        return StorageExpressionFunctionListStorage.instance();
     }
 
     @Override
@@ -101,7 +101,7 @@ public final class StorageExpressionFunctionListTest extends StorageExpressionFu
     @Test
     public void testToString() {
         this.toStringAndCheck(
-            StorageExpressionFunctionList.instance(),
+            StorageExpressionFunctionListStorage.instance(),
             "listStorage"
         );
     }
@@ -109,7 +109,7 @@ public final class StorageExpressionFunctionListTest extends StorageExpressionFu
     // class............................................................................................................
 
     @Override
-    public Class<StorageExpressionFunctionList<TestStorageExpressionEvaluationContext>> type() {
-        return Cast.to(StorageExpressionFunctionList.class);
+    public Class<StorageExpressionFunctionListStorage<TestStorageExpressionEvaluationContext>> type() {
+        return Cast.to(StorageExpressionFunctionListStorage.class);
     }
 }

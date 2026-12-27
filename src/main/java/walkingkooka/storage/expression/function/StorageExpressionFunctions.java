@@ -60,10 +60,10 @@ public final class StorageExpressionFunctions implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageExpressionFunctionList}
+     * {@see StorageExpressionFunctionListStorage}
      */
     public static <C extends StorageExpressionEvaluationContext> ExpressionFunction<StorageValueInfoList, C> listStorage() {
-        return StorageExpressionFunctionList.instance();
+        return StorageExpressionFunctionListStorage.instance();
     }
 
     /**
