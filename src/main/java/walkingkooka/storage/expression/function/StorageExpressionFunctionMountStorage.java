@@ -31,18 +31,18 @@ import java.util.List;
 /**
  * Mounts the given {@link Storage} at the given {@link StoragePath}.
  */
-final class StorageExpressionFunctionMount<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
+final class StorageExpressionFunctionMountStorage<C extends StorageExpressionEvaluationContext> extends StorageExpressionFunction<C, Void> {
 
     /**
      * Type safe getter.
      */
-    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionMount<C> instance() {
+    static <C extends StorageExpressionEvaluationContext> StorageExpressionFunctionMountStorage<C> instance() {
         return Cast.to(INSTANCE);
     }
 
-    final static StorageExpressionFunctionMount<?> INSTANCE = new StorageExpressionFunctionMount<>();
+    final static StorageExpressionFunctionMountStorage<?> INSTANCE = new StorageExpressionFunctionMountStorage<>();
 
-    private StorageExpressionFunctionMount() {
+    private StorageExpressionFunctionMountStorage() {
         super("mountStorage");
     }
 
