@@ -143,6 +143,13 @@ public final class StorageConverters implements PublicStaticHelper {
     public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextPipeStringList() {
         return StorageConverterStorageValueToMultiLineTextSharedPipeStringList.instance();
     }
+
+    /**
+     * {@see StorageConverterStorageValueToMultiLineTextSharedSemiColonStringList}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextSemiColonStringList() {
+        return StorageConverterStorageValueToMultiLineTextSharedSemiColonStringList.instance();
+    }
     
     /**
      * {@see StorageConverterStorageValueToStorageBinaryBinary}
