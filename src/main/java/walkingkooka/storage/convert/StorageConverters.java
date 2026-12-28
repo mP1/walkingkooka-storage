@@ -131,17 +131,17 @@ public final class StorageConverters implements PublicStaticHelper {
     }
 
     /**
-     * {@see StorageConverterStorageValueToMultiLineTextSharedProperties}
-     */
-    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextProperties() {
-        return StorageConverterStorageValueToMultiLineTextSharedProperties.instance();
-    }
-
-    /**
      * {@see StorageConverterStorageValueToMultiLineTextSharedPipeStringList}
      */
     public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextPipeStringList() {
         return StorageConverterStorageValueToMultiLineTextSharedPipeStringList.instance();
+    }
+
+    /**
+     * {@see StorageConverterStorageValueToMultiLineTextSharedProperties}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextProperties() {
+        return StorageConverterStorageValueToMultiLineTextSharedProperties.instance();
     }
 
     /**
