@@ -32,7 +32,7 @@ import walkingkooka.text.LineEnding;
 
 import java.util.Optional;
 
-public final class StorageConverterStorageValueToMultiLineTextSharedCsvTest extends StorageConverterStorageValueToMultiLineTextSharedTestCase<StorageConverterStorageValueToMultiLineTextShared<FakeStorageConverterContext>> {
+public final class StorageConverterStorageValueToMultiLineTextSharedCsvTest extends StorageConverterStorageValueToMultiLineTextSharedTestCase<StorageConverterStorageValueToMultiLineTextSharedCsv<FakeStorageConverterContext>> {
 
     private final static CsvStringList CSV_STRING_LIST = CsvStringList.EMPTY.concat("abc")
         .concat("def")
@@ -135,7 +135,7 @@ public final class StorageConverterStorageValueToMultiLineTextSharedCsvTest exte
     }
 
     @Override
-    public Class<StorageConverterStorageValueToMultiLineTextShared<FakeStorageConverterContext>> type() {
+    public Class<StorageConverterStorageValueToMultiLineTextSharedCsv<FakeStorageConverterContext>> type() {
         return Cast.to(StorageConverterStorageValueToMultiLineTextSharedCsv.class);
     }
 }
