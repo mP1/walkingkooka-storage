@@ -19,12 +19,12 @@ package walkingkooka.storage.convert;
 
 import walkingkooka.ToStringTesting;
 import walkingkooka.convert.ConverterTesting2;
-import walkingkooka.reflect.ClassTesting;
+import walkingkooka.reflect.PackagePrivateClassTesting;
 import walkingkooka.text.CharSequences;
 
 public abstract class StorageConverterTestCase<C extends StorageConverter<FakeStorageConverterContext>> implements ConverterTesting2<C, FakeStorageConverterContext>,
     ToStringTesting,
-    ClassTesting<C> {
+    PackagePrivateClassTesting<C> {
 
     StorageConverterTestCase() {
         super();
