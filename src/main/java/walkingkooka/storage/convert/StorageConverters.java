@@ -124,6 +124,13 @@ public final class StorageConverters implements PublicStaticHelper {
     }
 
     /**
+     * {@see StorageConverterStorageValueToMultiLineTextSharedJson}
+     */
+    public static <C extends StorageConverterContext> Converter<C> storageValueToMultiLineTextJson() {
+        return StorageConverterStorageValueToMultiLineTextSharedJson.instance();
+    }
+
+    /**
      * {@see StorageConverterStorageValueToStorageBinaryBinary}
      */
     public static <C extends StorageConverterContext> Converter<C> storageValueToStorageBinaryBinary() {
