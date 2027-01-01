@@ -146,7 +146,7 @@ public final class StorageConverterStorageValueToStorageBinaryBinaryTest extends
     public void testToString() {
         this.toStringAndCheck(
             this.createConverter(),
-            "StorageValue(Binary) to StorageBinary"
+            "StorageValue to Binary to StorageBinary"
         );
     }
 

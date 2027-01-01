@@ -94,8 +94,8 @@ public final class StorageConvertersTest implements PublicStaticHelperTesting<St
                 "  StorageBinary *.ssv | text/ssv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedSemiColon)\n" +
                 "  StorageBinary *.tsv | text/tsv to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTsv)\n" +
                 "  StorageBinary *.txt | text/plain to StorageValue (walkingkooka.storage.convert.StorageConverterStorageBinaryToStorageValueSharedTxt)\n" +
+                "  StorageValue to Binary to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
                 "  StorageValue to MultiLineText to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryMultiLineText)\n" +
-                "  StorageValue(Binary) to StorageBinary (walkingkooka.storage.convert.StorageConverterStorageValueToStorageBinaryBinary)\n" +
                 "  StorageValueInfoList -> Text (walkingkooka.storage.convert.StorageConverterStorageValueInfoListToText)\n" +
                 "  TEXT to StoragePath (walkingkooka.storage.convert.StorageConverterTextToStoragePath)\n"
         );
