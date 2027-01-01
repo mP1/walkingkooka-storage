@@ -106,6 +106,6 @@ final class StorageConverterStorageValueToStorageBinaryBinary<C extends StorageC
 
     @Override
     public String toString() {
-        return StorageValue.class.getSimpleName() + "(Binary) to " + StorageBinary.class.getSimpleName() ;
+        return StorageValue.class.getSimpleName() + " to " + Binary.class.getSimpleName() + " to " + StorageBinary.class.getSimpleName();
     }
 }
